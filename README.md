@@ -1,5 +1,5 @@
-# s1-portfolio
-<!DOCTYPE html>
+# Supaxay DuCharme - Portfolio
+
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
