@@ -13,12 +13,21 @@
       --text-muted: #a0a0a0;
       --accent: #ffffff;
       --border-color: #262626;
+      --sticky-header-height: 86px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -28,43 +37,99 @@
       line-height: 1.6;
     }
 
-    /* --- Header & Navigation --- */
+    /* --- Sticky Top Header & Navigation --- */
     header {
-      padding: 3rem 2rem 2rem;
-      text-align: center;
-      max-width: 1200px;
-      margin: 0 auto;
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background-color: rgba(15, 15, 15, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.9rem 2rem;
     }
 
-    header h1 {
-      font-size: 2.5rem;
-      font-weight: 300;
+    .header-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-pill);
+      object-fit: cover;
+      background-color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-block h1 {
+      font-size: 1.45rem;
+      font-weight: 500;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 0.5rem;
+      line-height: 1.2;
     }
 
-    header p {
+    .brand-block p {
       color: var(--text-muted);
-      font-size: 1rem;
-      margin-bottom: 2rem;
+      font-size: 0.85rem;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .header-nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid #303030;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .header-nav a:hover {
+      background-color: var(--accent);
+      color: var(--bg-color);
+      border-color: var(--accent);
     }
 
     /* --- Filter Buttons --- */
     .filter-nav {
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1rem;
+      gap: 0.65rem;
     }
 
     .filter-btn {
       background: transparent;
       border: 1px solid #333;
       color: var(--text-muted);
-      padding: 0.5rem 1.25rem;
-      font-size: 0.9rem;
+      padding: 0.45rem 1.2rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
       cursor: pointer;
       transition: all 0.2s ease;
       text-transform: uppercase;
@@ -78,21 +143,32 @@
       background-color: var(--accent);
     }
 
-    /* --- Section Headings --- */
+    /* --- Section Headings & Sticky Bars --- */
     .section-wrapper {
       max-width: 1300px;
       margin: 0 auto;
-      padding: 0 1.5rem 4rem;
+      padding: 2rem 1.5rem 4rem;
+      scroll-margin-top: 6.25rem;
+    }
+
+    .section-sticky-bar {
+      position: sticky;
+      top: var(--sticky-header-height);
+      z-index: 300;
+      background-color: rgba(15, 15, 15, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 0.9rem 0 0.85rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-color);
     }
 
     .section-title {
       font-size: 1.4rem;
-      font-weight: 300;
+      font-weight: 400;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 0.7rem;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -107,43 +183,51 @@
       letter-spacing: 0.5px;
     }
 
-    /* --- Photo Gallery Grid --- */
+    /* --- Photo Gallery Masonry Grid --- */
     .gallery-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.5rem;
+      column-count: 3;
+      column-gap: 1.25rem;
     }
 
     .gallery-item {
       position: relative;
       overflow: hidden;
       background-color: var(--surface-color);
-      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin-bottom: 1.25rem;
+      break-inside: avoid;
       cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .gallery-item:hover {
+      border-color: #4a4a4a;
+      transform: translateY(-2px);
     }
 
     .gallery-item img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
       display: block;
       transition: transform 0.4s ease, opacity 0.4s ease;
     }
 
     .gallery-item:hover img {
-      transform: scale(1.05);
-      opacity: 0.85;
+      transform: scale(1.03);
+      opacity: 0.88;
     }
 
     .gallery-badge {
       position: absolute;
       top: 0.75rem;
       right: 0.75rem;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(15, 15, 15, 0.78);
+      backdrop-filter: blur(6px);
       color: var(--accent);
       font-size: 0.75rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: 3px;
+      padding: 0.28rem 0.7rem;
+      border-radius: var(--radius-pill);
       letter-spacing: 0.5px;
     }
 
@@ -152,8 +236,8 @@
       bottom: 0;
       left: 0;
       right: 0;
-      padding: 1.5rem 1rem 1rem;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      padding: 1.6rem 1.1rem 1rem;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
       opacity: 0;
       transition: opacity 0.3s ease;
     }
@@ -168,17 +252,22 @@
     }
 
     .gallery-overlay span {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 1px;
     }
 
-    /* --- Instagram Videos Carousel --- */
+    /* --- Instagram Videos Carousels --- */
     .video-carousel {
       position: relative;
       display: flex;
       align-items: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .video-carousel:last-child {
+      margin-bottom: 0;
     }
 
     .video-track {
@@ -201,6 +290,7 @@
       scroll-snap-align: start;
       background-color: var(--surface-color);
       border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -216,7 +306,9 @@
       position: relative;
       min-height: 460px;
       background: #fff;
-      overflow: visible;
+      border-radius: var(--radius-md);
+      margin: 0.5rem 0.5rem 0;
+      overflow: hidden;
     }
 
     .video-card--embed .instagram-media {
@@ -224,6 +316,7 @@
       width: 100% !important;
       max-width: 100% !important;
       margin: 0 !important;
+      border-radius: var(--radius-md) !important;
     }
 
     .video-nav-btn {
@@ -233,9 +326,10 @@
       z-index: 3;
       width: 46px;
       height: 46px;
-      border-radius: 50%;
+      border-radius: var(--radius-pill);
       border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(15, 15, 15, 0.85);
+      background: rgba(15, 15, 15, 0.88);
+      backdrop-filter: blur(6px);
       color: var(--accent);
       font-size: 1.75rem;
       line-height: 1;
@@ -262,10 +356,17 @@
     }
 
     .video-info {
-      padding: 1rem;
+      padding: 1rem 1.1rem 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.35rem;
+    }
+
+    .video-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
 
     .video-info h3 {
@@ -277,6 +378,16 @@
       font-size: 0.82rem;
       color: var(--text-muted);
       letter-spacing: 0.4px;
+    }
+
+    .video-sport-tag {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      border: 1px solid #333;
+      border-radius: var(--radius-pill);
+      padding: 0.12rem 0.55rem;
     }
 
     /* --- Lightbox Gallery Modal --- */
@@ -313,6 +424,7 @@
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
+      border-radius: var(--radius-md);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     }
 
@@ -320,13 +432,13 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.25);
       color: var(--accent);
       font-size: 2rem;
       width: 50px;
       height: 50px;
-      border-radius: 50%;
+      border-radius: var(--radius-pill);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -383,7 +495,7 @@
     /* --- Footer --- */
     footer {
       text-align: center;
-      padding: 2rem;
+      padding: 2.25rem 2rem;
       border-top: 1px solid var(--border-color);
       color: var(--text-muted);
       font-size: 0.9rem;
@@ -399,7 +511,26 @@
       text-decoration: underline;
     }
 
+    @media (max-width: 1000px) {
+      .gallery-container {
+        column-count: 2;
+      }
+    }
+
     @media (max-width: 700px) {
+      :root {
+        --sticky-header-height: 120px;
+      }
+
+      .brand-logo {
+        width: 52px;
+        height: 52px;
+      }
+
+      .gallery-container {
+        column-count: 1;
+      }
+
       .video-nav-prev {
         left: 0.25rem;
       }
@@ -412,121 +543,215 @@
 </head>
 <body>
 
-  <!-- Header -->
-  <header>
-    <h1>SUPAXAY DUCHARME</h1>
-    <p>Hockey, Lacrosse &amp; Football Photography</p>
-
-    <!-- Category Filters -->
-    <div class="filter-nav">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="hockey">HOCKEY</button>
-      <button class="filter-btn" data-filter="lacrosse">LACROSSE</button>
-      <button class="filter-btn" data-filter="football">FOOTBALL</button>
+  <!-- Sticky Top Header -->
+  <header id="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img
+          src="souper photos logo.jpg"
+          alt="Souper Photos logo"
+          class="brand-logo"
+        />
+        <div class="brand-block">
+          <h1>SUPAXAY DUCHARME</h1>
+          <p>Hockey, Lacrosse &amp; Football Photography</p>
+        </div>
+      </div>
+      <nav class="header-nav" aria-label="Page sections">
+        <a href="#reels-section">Instagram Reels</a>
+        <a href="#photos-section">Photo Collections</a>
+        <a href="https://instagram.com/souperphotos_28" target="_blank">Instagram</a>
+      </nav>
     </div>
   </header>
 
-  <!-- Photo Grid Section -->
-  <main class="section-wrapper">
-    <h2 class="section-title">
-      Photo Collections
-      <span>Click any photo to open its full gallery</span>
-    </h2>
-    <div class="gallery-container" id="gallery-grid">
-      <!-- Items are dynamically rendered from the photoCollections array in the <script> below -->
+  <!-- Instagram Videos Carousels Section (Top Section) -->
+  <section class="section-wrapper" id="reels-section">
+    <div class="section-sticky-bar">
+      <h2 class="section-title">
+        Instagram Videos &amp; Reels
+        <span>See more content at &bull; <a href="https://instagram.com/souperphotos_28" target="_blank" style="color: #fff; text-decoration: none;">@souperphotos_28 &rarr;</a></span>
+      </h2>
+
+      <!-- Reels Category Filters -->
+      <div class="filter-nav" id="reel-filter-nav" aria-label="Filter Instagram Reels by sport">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="hockey">HOCKEY</button>
+        <button class="filter-btn" data-filter="lacrosse">LACROSSE</button>
+        <button class="filter-btn" data-filter="football">FOOTBALL</button>
+      </div>
     </div>
-  </main>
 
-  <!-- Instagram Videos Grid / Carousel Section -->
-  <section class="section-wrapper">
-    <h2 class="section-title">
-      Instagram Videos &amp; Reels
-      <span>See more content at &bull; <a href="https://instagram.com/souperphotos_28" target="_blank" style="color: #fff; text-decoration: none;">@souperphotos_28 &rarr;</a></span>
-    </h2>
+    <!-- Row 1 Carousel -->
+    <div class="video-carousel" data-carousel="row-1">
+      <button class="video-nav-btn video-nav-prev" aria-label="Scroll row 1 videos left">&#8249;</button>
 
-    <div class="video-carousel">
-      <button class="video-nav-btn video-nav-prev" id="video-prev" aria-label="Scroll videos left">&#8249;</button>
-
-      <div class="video-track" id="video-track">
-        <!-- Video Card 1 (Instagram Embed) -->
-        <div class="video-card video-card--embed" data-views="">
+      <div class="video-track" id="video-track-1">
+        <div class="video-card video-card--embed" data-category="hockey" data-views="">
           <div class="video-media">
-            <blockquote
-              class="instagram-media"
-              data-instgrm-permalink="https://www.instagram.com/reel/DeIkcD8uMXQ/"
-              data-instgrm-version="14">
-            </blockquote>
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DeIkcD8uMXQ/" data-instgrm-version="14"></blockquote>
           </div>
           <div class="video-info">
             <h3>Overtime Winner Highlights</h3>
-            <p class="video-views">Views: —</p>
+            <div class="video-meta-row">
+              <p class="video-views">Views: —</p>
+              <span class="video-sport-tag">Hockey</span>
+            </div>
           </div>
         </div>
 
-        <!-- Video Card 2 (Instagram Embed) -->
-        <div class="video-card video-card--embed" data-views="">
+        <div class="video-card video-card--embed" data-category="football" data-views="">
           <div class="video-media">
-            <blockquote
-              class="instagram-media"
-              data-instgrm-permalink="https://www.instagram.com/reel/DSYPcR6iWOT/"
-              data-instgrm-version="14">
-            </blockquote>
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DSYPcR6iWOT/" data-instgrm-version="14"></blockquote>
           </div>
           <div class="video-info">
             <h3>Sideline Slow-Mo: Friday Nights</h3>
-            <p class="video-views">Views: —</p>
+            <div class="video-meta-row">
+              <p class="video-views">Views: —</p>
+              <span class="video-sport-tag">Football</span>
+            </div>
           </div>
         </div>
 
-        <!-- Video Card 3 (Instagram Embed) -->
-        <div class="video-card video-card--embed" data-views="">
+        <div class="video-card video-card--embed" data-category="hockey" data-views="">
           <div class="video-media">
-            <blockquote
-              class="instagram-media"
-              data-instgrm-permalink="https://www.instagram.com/reel/PLACEHOLDER_REEL_3/"
-              data-instgrm-version="14">
-            </blockquote>
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DRXjmY1iTdV/" data-instgrm-version="14"></blockquote>
           </div>
           <div class="video-info">
             <h3>Fast Break &amp; Top Corner</h3>
-            <p class="video-views">Views: —</p>
+            <div class="video-meta-row">
+              <p class="video-views">Views: —</p>
+              <span class="video-sport-tag">Hockey</span>
+            </div>
           </div>
         </div>
 
-        <!-- Video Card 4 (Instagram Embed) -->
-        <div class="video-card video-card--embed" data-views="">
+        <div class="video-card video-card--embed" data-category="lacrosse" data-views="">
           <div class="video-media">
-            <blockquote
-              class="instagram-media"
-              data-instgrm-permalink="https://www.instagram.com/reel/PLACEHOLDER_REEL_4/"
-              data-instgrm-version="14">
-            </blockquote>
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/PLACEHOLDER_REEL_4/" data-instgrm-version="14"></blockquote>
           </div>
           <div class="video-info">
             <h3>Lens Swap Between Periods</h3>
-            <p class="video-views">Views: —</p>
+            <div class="video-meta-row">
+              <p class="video-views">Views: —</p>
+              <span class="video-sport-tag">Lacrosse</span>
+            </div>
           </div>
         </div>
 
-        <!-- Video Card 5 (Instagram Embed) -->
-        <div class="video-card video-card--embed" data-views="">
+        <div class="video-card video-card--embed" data-category="football" data-views="">
           <div class="video-media">
-            <blockquote
-              class="instagram-media"
-              data-instgrm-permalink="https://www.instagram.com/reel/PLACEHOLDER_REEL_5/"
-              data-instgrm-version="14">
-            </blockquote>
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/PLACEHOLDER_REEL_5/" data-instgrm-version="14"></blockquote>
           </div>
           <div class="video-info">
             <h3>Championship Tunnel Walk</h3>
-            <p class="video-views">Views: —</p>
+            <div class="video-meta-row">
+              <p class="video-views">Views: —</p>
+              <span class="video-sport-tag">Football</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <button class="video-nav-btn video-nav-next" id="video-next" aria-label="Scroll videos right">&#8250;</button>
+      <button class="video-nav-btn video-nav-next" aria-label="Scroll row 1 videos right">&#8250;</button>
+    </div>
+
+    <!-- Row 2 Carousel (Duplicated Reels & Placeholders) -->
+    <div class="video-carousel" data-carousel="row-2">
+      <button class="video-nav-btn video-nav-prev" aria-label="Scroll row 2 videos left">&#8249;</button>
+
+      <div class="video-track" id="video-track-2">
+        <div class="video-card video-card--embed" data-category="hockey" data-views="">
+          <div class="video-media">
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DeIkcD8uMXQ/" data-instgrm-version="14"></blockquote>
+          </div>
+          <div class="video-info">
+            <h3>Overtime Winner Highlights</h3>
+            <div class="video-meta-row">
+              <p class="video-views">Views: —</p>
+              <span class="video-sport-tag">Hockey</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-card video-card--embed" data-category="football" data-views="">
+          <div class="video-media">
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DSYPcR6iWOT/" data-instgrm-version="14"></blockquote>
+          </div>
+          <div class="video-info">
+            <h3>Sideline Slow-Mo: Friday Nights</h3>
+            <div class="video-meta-row">
+              <p class="video-views">Views: —</p>
+              <span class="video-sport-tag">Football</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-card video-card--embed" data-category="hockey" data-views="">
+          <div class="video-media">
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DRXjmY1iTdV/" data-instgrm-version="14"></blockquote>
+          </div>
+          <div class="video-info">
+            <h3>Fast Break &amp; Top Corner</h3>
+            <div class="video-meta-row">
+              <p class="video-views">Views: —</p>
+              <span class="video-sport-tag">Hockey</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-card video-card--embed" data-category="lacrosse" data-views="">
+          <div class="video-media">
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/PLACEHOLDER_REEL_4/" data-instgrm-version="14"></blockquote>
+          </div>
+          <div class="video-info">
+            <h3>Lens Swap Between Periods</h3>
+            <div class="video-meta-row">
+              <p class="video-views">Views: —</p>
+              <span class="video-sport-tag">Lacrosse</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-card video-card--embed" data-category="football" data-views="">
+          <div class="video-media">
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/PLACEHOLDER_REEL_5/" data-instgrm-version="14"></blockquote>
+          </div>
+          <div class="video-info">
+            <h3>Championship Tunnel Walk</h3>
+            <div class="video-meta-row">
+              <p class="video-views">Views: —</p>
+              <span class="video-sport-tag">Football</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="video-nav-btn video-nav-next" aria-label="Scroll row 2 videos right">&#8250;</button>
     </div>
   </section>
+
+  <!-- Photo Grid Section -->
+  <main class="section-wrapper" id="photos-section">
+    <div class="section-sticky-bar">
+      <h2 class="section-title">
+        Photo Collections
+        <span>Click any photo to open its full gallery</span>
+      </h2>
+
+      <!-- Photo Category Filters -->
+      <div class="filter-nav" id="photo-filter-nav" aria-label="Filter Photo Collections by sport">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="hockey">HOCKEY</button>
+        <button class="filter-btn" data-filter="lacrosse">LACROSSE</button>
+        <button class="filter-btn" data-filter="football">FOOTBALL</button>
+      </div>
+    </div>
+
+    <div class="gallery-container" id="gallery-grid">
+      <!-- Items are dynamically rendered from the photoCollections array in the <script> below -->
+    </div>
+  </main>
 
   <!-- Lightbox Gallery Modal -->
   <div class="lightbox" id="lightbox">
@@ -554,7 +779,7 @@
     </p>
   </footer>
 
-  <!-- JavaScript for Multi-Photo Galleries, Filtering & Video Carousel -->
+  <!-- JavaScript for Multi-Photo Galleries, Filtering & Video Carousels -->
   <script>
     /* -----------------------------------------------------------
        1. PHOTO COLLECTIONS DATA
@@ -642,14 +867,26 @@
     });
 
     /* -----------------------------------------------------------
-       3. CATEGORY FILTERING
+       3. SYNC STICKY OFFSET TO ACTUAL HEADER HEIGHT
     ----------------------------------------------------------- */
-    const filterButtons = document.querySelectorAll(".filter-btn");
+    const siteHeader = document.getElementById("site-header");
+    function syncHeaderOffset() {
+      if (!siteHeader) return;
+      const h = Math.ceil(siteHeader.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--sticky-header-height", `${h}px`);
+    }
+    syncHeaderOffset();
+    window.addEventListener("resize", syncHeaderOffset);
+
+    /* -----------------------------------------------------------
+       4. PHOTO CATEGORY FILTERING
+    ----------------------------------------------------------- */
+    const photoFilterButtons = document.querySelectorAll("#photo-filter-nav .filter-btn");
     const galleryItems = document.querySelectorAll(".gallery-item");
 
-    filterButtons.forEach((btn) => {
+    photoFilterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        filterButtons.forEach((b) => b.classList.remove("active"));
+        photoFilterButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
 
         const filterValue = btn.getAttribute("data-filter");
@@ -664,7 +901,30 @@
     });
 
     /* -----------------------------------------------------------
-       4. LIGHTBOX GALLERY NAVIGATION
+       5. REELS CATEGORY FILTERING (BOTH ROWS)
+    ----------------------------------------------------------- */
+    const reelFilterButtons = document.querySelectorAll("#reel-filter-nav .filter-btn");
+    const videoCards = document.querySelectorAll(".video-card");
+
+    reelFilterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        reelFilterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filterValue = btn.getAttribute("data-filter");
+        videoCards.forEach((card) => {
+          const matches = filterValue === "all" || card.getAttribute("data-category") === filterValue;
+          card.style.display = matches ? "flex" : "none";
+        });
+
+        if (window.instgrm && window.instgrm.Embeds) {
+          window.instgrm.Embeds.process();
+        }
+      });
+    });
+
+    /* -----------------------------------------------------------
+       6. LIGHTBOX GALLERY NAVIGATION
     ----------------------------------------------------------- */
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
@@ -724,26 +984,28 @@
     });
 
     /* -----------------------------------------------------------
-       5. VIDEO CAROUSEL ARROWS & VIEW COUNT FORMATTING
+       7. VIDEO CAROUSEL ARROWS & VIEW COUNT FORMATTING
     ----------------------------------------------------------- */
-    const videoTrack = document.getElementById("video-track");
-    const videoPrev = document.getElementById("video-prev");
-    const videoNext = document.getElementById("video-next");
+    document.querySelectorAll(".video-carousel").forEach((carousel) => {
+      const track = carousel.querySelector(".video-track");
+      const prev = carousel.querySelector(".video-nav-prev");
+      const next = carousel.querySelector(".video-nav-next");
 
-    function getScrollStep() {
-      const firstCard = videoTrack.querySelector(".video-card");
-      return firstCard ? firstCard.offsetWidth + 24 : 364;
-    }
+      function getScrollStep() {
+        const visibleCard = track.querySelector(".video-card:not([style*='display: none'])");
+        return visibleCard ? visibleCard.offsetWidth + 24 : 364;
+      }
 
-    videoPrev.addEventListener("click", () => {
-      videoTrack.scrollBy({ left: -getScrollStep(), behavior: "smooth" });
+      prev.addEventListener("click", () => {
+        track.scrollBy({ left: -getScrollStep(), behavior: "smooth" });
+      });
+
+      next.addEventListener("click", () => {
+        track.scrollBy({ left: getScrollStep(), behavior: "smooth" });
+      });
     });
 
-    videoNext.addEventListener("click", () => {
-      videoTrack.scrollBy({ left: getScrollStep(), behavior: "smooth" });
-    });
-
-    document.querySelectorAll(".video-card").forEach((card) => {
+    videoCards.forEach((card) => {
       const viewsEl = card.querySelector(".video-views");
       const rawViews = card.getAttribute("data-views");
       if (viewsEl && rawViews && rawViews.trim() !== "") {
@@ -756,7 +1018,7 @@
     });
 
     /* -----------------------------------------------------------
-       6. GLOBAL KEYBOARD SHORTCUTS
+       8. GLOBAL KEYBOARD SHORTCUTS
     ----------------------------------------------------------- */
     document.addEventListener("keydown", (e) => {
       if (!lightbox.classList.contains("open")) return;
